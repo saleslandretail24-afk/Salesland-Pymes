@@ -5675,7 +5675,7 @@
               <polyline points="12 6 12 12 16 14"></polyline>
             </svg>
             <span class="update-label">Última actualización:</span>
-            <strong class="update-timestamp" id="last-update-timestamp">03/12/2026 12:14 PM</strong>
+            <strong class="update-timestamp" id="last-update-timestamp">03/12/2026 12:35 PM</strong>
           </div>
         </div>
       </div>
@@ -5726,10 +5726,11 @@
             <select id="filter-canal">
               <option value="all" selected>Todos los Estados</option>
               <option value="INSTALADA">Instalada / Activa</option>
-              <option value="EN GESTIÓN">En Gestión Operativa</option>
               <option value="PENDIENTE">Pendiente ETA</option>
               <option value="ANULADA">Anulada</option>
-              <option value="NO PROCEDE">No Procede (NP)</option>
+              <option value="NP">No Procede (NP)</option>
+              <option value="ACTIVADO">Activado</option>
+              <option value="SIN ESTADO">Sin Estado</option>
             </select>
             <svg class="filter-chevron" viewBox="0 0 10 6"><path d="M0 0l5 6 5-6z"/></svg>
           </div>
@@ -5746,6 +5747,7 @@
               <option value="Full Claro">⚡ Full Claro (Doble / Cuádruple)</option>
               <option value="Pospago">📱 Pospago Móvil</option>
               <option value="Empresas">🏢 Soluciones Empresas (1 y 2)</option>
+              <option value="Sin Especificar">❓ Sin Especificar</option>
             </select>
             <svg class="filter-chevron" viewBox="0 0 10 6"><path d="M0 0l5 6 5-6z"/></svg>
           </div>
@@ -5883,6 +5885,51 @@
       </div>
     </div>
     <!-- PYMES_EXEC_REVIEW_BAR_HTML_END -->
+    <!-- VISUAL SWITCHER DOCK (4 Opciones de Diseño Visual) -->
+    <div id="visual-switcher-dock" class="visual-switcher-dock" style="display:none;">
+      <div class="visual-switcher-header">
+        <div class="visual-switcher-title">
+          <span>🎨</span>
+          <span>Selector de Estilo Visual Ejecutivo</span>
+          <span class="visual-switcher-badge">4 Vistas</span>
+        </div>
+        <button type="button" onclick="window.toggleVisualSwitcherDock()" style="background:rgba(148,163,184,0.18); border:1px solid rgba(148,163,184,0.35); color:inherit; border-radius:8px; padding:0.28rem 0.7rem; font-size:0.74rem; font-weight:700; cursor:pointer;">✕ Cerrar</button>
+      </div>
+      <div class="visual-switcher-grid">
+        <button type="button" class="visual-opt-card" data-opt="1" onclick="window.setVisualOption('1')">
+          <div class="visual-opt-top">
+            <span class="visual-opt-name">1. Bento Enterprise</span>
+            <span class="visual-opt-swatches"><span class="visual-opt-sw" style="background:#f8fafc;"></span><span class="visual-opt-sw" style="background:#0284c7;"></span></span>
+          </div>
+          <div class="visual-opt-desc">Fintech &amp; SaaS luminoso con tarjetas limpias y alto contraste ejecutivo.</div>
+          <div class="visual-opt-tag">👉 Probar Opción 1</div>
+        </button>
+        <button type="button" class="visual-opt-card active" data-opt="2" onclick="window.setVisualOption('2')">
+          <div class="visual-opt-top">
+            <span class="visual-opt-name">2. Cyber HUD Command</span>
+            <span class="visual-opt-swatches"><span class="visual-opt-sw" style="background:#0b1428;"></span><span class="visual-opt-sw" style="background:#38bdf8;"></span></span>
+          </div>
+          <div class="visual-opt-desc">Centro de comando nocturno con acentos cian y telemetría de alto impacto.</div>
+          <div class="visual-opt-tag">✅ VISTA ACTIVA</div>
+        </button>
+        <button type="button" class="visual-opt-card" data-opt="3" onclick="window.setVisualOption('3')">
+          <div class="visual-opt-top">
+            <span class="visual-opt-name">3. Executive Swiss</span>
+            <span class="visual-opt-swatches"><span class="visual-opt-sw" style="background:#ffffff;"></span><span class="visual-opt-sw" style="background:#1e3a8a;"></span></span>
+          </div>
+          <div class="visual-opt-desc">Diseño editorial corporativo con tipografía precisa y énfasis financiero.</div>
+          <div class="visual-opt-tag">👉 Probar Opción 3</div>
+        </button>
+        <button type="button" class="visual-opt-card" data-opt="4" onclick="window.setVisualOption('4')">
+          <div class="visual-opt-top">
+            <span class="visual-opt-name">4. Emerald Executive</span>
+            <span class="visual-opt-swatches"><span class="visual-opt-sw" style="background:#064e3b;"></span><span class="visual-opt-sw" style="background:#d97706;"></span></span>
+          </div>
+          <div class="visual-opt-desc">Estética gerencial esmeralda y ámbar inspirada en reportes de dirección.</div>
+          <div class="visual-opt-tag">👉 Probar Opción 4</div>
+        </button>
+      </div>
+    </div>
     <div class="kpi-row-salesland">
       
       <!-- Card 1: Meta Mensual -->
@@ -6189,8 +6236,8 @@
             </div>
             <div style="display:flex; align-items:center; gap:0.45rem;">
               <span class="badge-pill" id="lbl-services-table-badge">Variación y Rendimiento MoM</span>
-              <button type="button" class="btn-sm-action" onclick="toggleAllPospagoDetails(event)" id="btn-toggle-all-pospago" title="Alternar subdesglose de servicios" style="background:var(--bg-card-elevated, #f8fafc); border:1px solid var(--border-card, #e2e8f0); border-radius:6px; padding:3px 9px; font-size:0.72rem; font-weight:700; color:var(--text-secondary); cursor:pointer; display:inline-flex; align-items:center; gap:3px; transition:all 0.15s;">
-                <span>👁️</span> <span id="lbl-toggle-all-text">Desglose</span>
+              <button type="button" class="btn-sm-action" onclick="var el=document.getElementById('pbi-suite-wrapper'); if(el) el.scrollIntoView({behavior:'smooth', block:'start'});" id="btn-toggle-all-pospago" title="Ir a los 19 Paneles Ejecutivos Power BI" style="background:var(--bg-card-elevated, #f8fafc); border:1px solid var(--border-card, #e2e8f0); border-radius:6px; padding:3px 9px; font-size:0.72rem; font-weight:700; color:var(--text-secondary); cursor:pointer; display:inline-flex; align-items:center; gap:3px; transition:all 0.15s;">
+                <span>📊</span> <span id="lbl-toggle-all-text">Paneles Power BI</span>
               </button>
             </div>
           </div>
@@ -6263,9 +6310,7 @@
             </div>
             <div id="tbl-bottom-mix-strip" style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">
               <span style="color:var(--text-muted); font-weight:600;">Participación:</span>
-              <span style="background:rgba(2,132,199,0.12); color:#0284c7; padding:3px 9px; border-radius:6px; font-weight:700; font-size:0.72rem;">Prepago 68.8%</span>
-              <span style="background:rgba(16,185,129,0.12); color:#10b981; padding:3px 9px; border-radius:6px; font-weight:700; font-size:0.72rem;">Pospago 22.8%</span>
-              <span style="background:rgba(139,92,246,0.12); color:#8b5cf6; padding:3px 9px; border-radius:6px; font-weight:700; font-size:0.72rem;">Porta 8.0%</span>
+              <span style="color:var(--text-muted); font-size:0.72rem;">Calculando...</span>
             </div>
           </div>
         </div>
@@ -6283,6 +6328,145 @@
           <canvas id="chart-historical-trend"></canvas>
         </div>
       </div>
+
+      <!-- 19 PANELES EJECUTIVOS POWER BI (Pág. 1: General + Pág. 2: Informe de Ventas) -->
+      <section id="pbi-suite-wrapper" style="display:flex; flex-direction:column; gap:1.15rem; margin-top:1.5rem;">
+        <div class="pbi-section-bar">
+          <div>
+            <div class="pbi-section-bar-title">📊 Suite Ejecutiva Power BI — Proyecto Pymes (#1 &amp; #2)</div>
+            <div class="pbi-section-bar-sub">19 paneles sincronizados en vivo con los filtros superiores (solo ventas INSTALADA y trazabilidad operativa)</div>
+          </div>
+          <div class="pbi-view-pills">
+            <button type="button" class="pbi-view-pill active" data-pbiview="all" onclick="window.switchPbiSectionView('all')">Ver Todo (19 Paneles)</button>
+            <button type="button" class="pbi-view-pill" data-pbiview="general" onclick="window.switchPbiSectionView('general')">Pág. 1: General (9)</button>
+            <button type="button" class="pbi-view-pill" data-pbiview="informe" onclick="window.switchPbiSectionView('informe')">Pág. 2: Informe de Ventas (10)</button>
+          </div>
+        </div>
+
+        <!-- PÁGINA 1: GENERAL (9 Paneles) -->
+        <div id="pbi-page-general" style="display:flex; flex-direction:column; gap:1.1rem;">
+          <div class="pbi-subbanner">
+            <strong>📄 Página 1 — Vista General</strong>
+            <span>Servicios, Remanentes, Productividad por Vendedor, Provincias, Metas y Evolución Diaria/Mensual</span>
+          </div>
+
+          <div class="pbi-grid-row-3">
+            <div class="pbi-card">
+              <div class="pbi-card-header">1. Ventas por Servicios</div>
+              <div class="pbi-card-body pbi-table-scroll" id="pbi-ventas-servicios-body" style="max-height:280px;"></div>
+            </div>
+            <div class="pbi-card">
+              <div class="pbi-card-header">2. Remanentes por Grupo y Mes Origen</div>
+              <div class="pbi-legend-inline">
+                <span class="pbi-leg-item"><i style="background:#d9534f;"></i>Anulada</span>
+                <span class="pbi-leg-item"><i style="background:#15803d;"></i>Instalada</span>
+                <span class="pbi-leg-item"><i style="background:#e6b800;"></i>Pendiente</span>
+              </div>
+              <div class="pbi-card-body" id="pbi-remanentes-body" style="display:flex; align-items:flex-end; justify-content:space-around; gap:1rem; overflow-x:auto; min-height:175px;"></div>
+            </div>
+            <div class="pbi-card">
+              <div class="pbi-card-header">3. Ventas por Vendedor</div>
+              <div class="pbi-card-body pbi-table-scroll" id="pbi-ventas-vendedor-body" style="max-height:280px;"></div>
+            </div>
+          </div>
+
+          <div class="pbi-grid-row-4">
+            <div class="pbi-card">
+              <div class="pbi-card-header">4. Instalaciones por Provincia</div>
+              <div class="pbi-card-body pbi-table-scroll" id="pbi-inst-provincia-body" style="max-height:260px;"></div>
+            </div>
+            <div class="pbi-card">
+              <div class="pbi-card-header">5. Meta vs Instalaciones</div>
+              <div class="pbi-legend-inline">
+                <span class="pbi-leg-item"><i style="background:rgba(148,163,184,0.55);"></i>Meta</span>
+                <span class="pbi-leg-item"><i style="background:#0284c7;"></i>Instaladas</span>
+              </div>
+              <div class="pbi-card-body" id="pbi-meta-vs-inst-body" style="display:flex; align-items:flex-end; justify-content:space-evenly; gap:1rem; min-height:185px;"></div>
+            </div>
+            <div class="pbi-card">
+              <div class="pbi-card-header">6. Estado por Provincia</div>
+              <div class="pbi-card-body pbi-table-scroll" id="pbi-estado-provincia-body" style="max-height:260px;"></div>
+            </div>
+            <div class="pbi-card">
+              <div class="pbi-card-header">7. Porcentaje de Estado</div>
+              <div class="pbi-card-body" id="pbi-porcentaje-estado-body" style="display:flex; align-items:center; justify-content:center; min-height:185px;"></div>
+            </div>
+          </div>
+
+          <div class="pbi-grid-row-2-bottom">
+            <div class="pbi-card">
+              <div class="pbi-card-header">8. Instalaciones por Día</div>
+              <div class="pbi-card-body" id="pbi-inst-dia-body" style="display:flex; align-items:flex-end; justify-content:space-between; gap:0.35rem; overflow-x:auto; min-height:180px;"></div>
+            </div>
+            <div class="pbi-card">
+              <div class="pbi-card-header">9. Instalaciones por Mes (clic para filtrar)</div>
+              <div class="pbi-card-body" id="pbi-inst-mes-body" style="display:flex; align-items:flex-end; justify-content:space-between; gap:0.45rem; overflow-x:auto; min-height:180px;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PÁGINA 2: INFORME DE VENTAS (10 Paneles) -->
+        <div id="pbi-page-informe" style="display:flex; flex-direction:column; gap:1.1rem;">
+          <div class="pbi-subbanner">
+            <strong>📑 Página 2 — Informe de Ventas</strong>
+            <span>Supervisores, Sector Comercial, Matriz por Estado, Bajas, Cobertura Fuera del GAM y Proyectos</span>
+          </div>
+
+          <div class="pbi-grid-informe-top">
+            <div class="pbi-card">
+              <div class="pbi-card-header">10. Ventas por Supervisor</div>
+              <div class="pbi-card-body pbi-table-scroll" id="pbi-ventas-supervisor-body" style="max-height:290px;"></div>
+            </div>
+            <div class="pbi-card">
+              <div class="pbi-card-header">11. Ventas por Sector Comercial</div>
+              <div class="pbi-card-body pbi-table-scroll" id="pbi-ventas-sector-body" style="max-height:290px;"></div>
+            </div>
+            <div class="pbi-card">
+              <div class="pbi-card-header">13. Ventas vs Bajas</div>
+              <div class="pbi-legend-inline">
+                <span class="pbi-leg-item"><i style="background:#0284c7;"></i>Instaladas</span>
+                <span class="pbi-leg-item"><i style="background:#e6b800;"></i>Anuladas</span>
+              </div>
+              <div class="pbi-card-body" id="pbi-ventas-vs-bajas-body" style="display:flex; align-items:flex-end; justify-content:space-evenly; gap:1.25rem; min-height:210px;"></div>
+            </div>
+          </div>
+
+          <div class="pbi-grid-informe-mid">
+            <div class="pbi-card">
+              <div class="pbi-card-header">12. Ventas por Vendedor y Estado</div>
+              <div class="pbi-card-body pbi-table-scroll" id="pbi-vendedor-estado-body" style="max-height:290px;"></div>
+            </div>
+            <div class="pbi-card">
+              <div class="pbi-card-header">14. Ventas por Tipo de Servicio</div>
+              <div class="pbi-card-body pbi-table-scroll" id="pbi-tipo-servicio-p2-body" style="max-height:290px;"></div>
+            </div>
+            <div class="pbi-card">
+              <div class="pbi-card-header">16. Proyectos y Tipos de Servicios</div>
+              <div class="pbi-card-body pbi-table-scroll" id="pbi-proyectos-servicios-body" style="max-height:290px;"></div>
+            </div>
+            <div class="pbi-card">
+              <div class="pbi-card-header">17. Servicios Activos</div>
+              <div class="pbi-card-body pbi-table-scroll" id="pbi-servicios-activos-body" style="max-height:290px;"></div>
+            </div>
+          </div>
+
+          <div class="pbi-grid-informe-bot">
+            <div class="pbi-card">
+              <div class="pbi-card-header">18. Ventas por Proyecto y Día</div>
+              <div class="pbi-card-body" id="pbi-ventas-proyecto-dia-body" style="display:flex; align-items:flex-end; justify-content:space-around; gap:1.25rem; overflow-x:auto; min-height:185px;"></div>
+            </div>
+            <div class="pbi-card">
+              <div class="pbi-card-header">15. Instalaciones Fuera del GAM</div>
+              <div class="pbi-card-body pbi-table-scroll" id="pbi-fuera-gam-body" style="max-height:250px;"></div>
+            </div>
+          </div>
+
+          <div class="pbi-card">
+            <div class="pbi-card-header">19. Instalaciones y Bajas por Provincias</div>
+            <div class="pbi-card-body pbi-table-scroll" id="pbi-inst-bajas-prov-body" style="max-height:290px;"></div>
+          </div>
+        </div>
+      </section>
     </div>
 
     <!-- TAB 2: CAMPO VISUAL DE VENTAS POR VENDEDORES -->
@@ -6290,8 +6474,6 @@
       <div class="content-card" style="margin-bottom: 1.5rem;">
         <div class="content-card-header" style="flex-wrap:wrap; gap:0.5rem; align-items:center;">
           <div>
-            <div class="hud-seller-code" style="margin-bottom:3px;"><span class="hud-seller-led"></span><span>VEN-CARDS // EXPEDIENTES TÁCTICOS INDIVIDUALES</span></div>
-            
             <div class="hud-seller-code" style="margin-bottom:3px;"><span class="hud-seller-led"></span><span>VEN-RANK // CLASIFICACIÓN GENERAL DE PRODUCTORES</span></div>
             <div class="content-card-title" style="display:flex; align-items:center; gap:0.4rem; font-size:1.05rem;">
               <span>🏆</span> <span>Ranking Visual: Top Vendedores del Período</span>
@@ -7147,7 +7329,7 @@
           <!-- Live Search with clear button -->
           <div class="tx-search-box">
             <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-            <input type="text" id="tx-search-input" placeholder="Buscar cliente, cédula, contrato, ID, tel, vendedor, PDV...">
+            <input type="text" id="tx-search-input" placeholder="Buscar cliente, orden ETA, formulario, vendedor, supervisor, sector...">
             <button type="button" id="btn-clear-tx-search" class="btn-clear-search" onclick="window.clearTxSearch()">✕</button>
           </div>
 
@@ -7163,8 +7345,9 @@
           <div class="tx-pill-group" id="tx-canal-pills">
             <button type="button" class="tx-pill-btn active" data-canal="all" onclick="window.filterTxCanal('all')">Todos Estados</button>
             <button type="button" class="tx-pill-btn" data-canal="INSTALADA" onclick="window.filterTxCanal('INSTALADA')">Instaladas</button>
-            <button type="button" class="tx-pill-btn" data-canal="EN GESTIÓN" onclick="window.filterTxCanal('EN GESTIÓN')">En Gestión</button>
+            <button type="button" class="tx-pill-btn" data-canal="PENDIENTE" onclick="window.filterTxCanal('PENDIENTE')">Pendientes</button>
             <button type="button" class="tx-pill-btn" data-canal="ANULADA" onclick="window.filterTxCanal('ANULADA')">Anuladas</button>
+            <button type="button" class="tx-pill-btn" data-canal="NP" onclick="window.filterTxCanal('NP')">NP</button>
           </div>
 
           <!-- Quick Service Filter -->
@@ -7177,6 +7360,7 @@
               <option value="Full Claro">Full Claro</option>
               <option value="Pospago">Pospago</option>
               <option value="Empresas">Empresas</option>
+              <option value="Sin Especificar">Sin Especificar</option>
             </select>
           </div>
 
@@ -7688,13 +7872,13 @@
         </div>
         <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.83rem; border-top:1px dashed var(--border-card, #e2e8f0); padding-top:0.6rem;">
           <div style="display:flex; align-items:center; gap:0.45rem;">
-            <span>🏢</span> <strong>Célula Pymes #1 (data_p1.js?v=20261203121431)</strong>
+            <span>🏢</span> <strong>Célula Pymes #1 (data_p1.js?v=20261203123501)</strong>
           </div>
           <span id="sync-status-prepago" style="color:var(--text-muted); font-size:0.75rem; font-weight:600;">Sincronizado</span>
         </div>
         <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.83rem; border-top:1px dashed var(--border-card, #e2e8f0); padding-top:0.6rem;">
           <div style="display:flex; align-items:center; gap:0.45rem;">
-            <span>🏬</span> <strong>Célula Pymes #2 (data_p2.js?v=20261203121431)</strong>
+            <span>🏬</span> <strong>Célula Pymes #2 (data_p2.js?v=20261203123501)</strong>
           </div>
           <span id="sync-status-p2" style="color:var(--text-muted); font-size:0.75rem; font-weight:600;">Sincronizado</span>
         </div>
@@ -7960,11 +8144,11 @@
   </div>
 
   <!-- DATASETS EXTERNOS (generados por actualizar_datos.py) -->
-  <script src="data_p1.js?v=20261203121431" id="data-p1-script"></script>
-  <script src="data_p2.js?v=20261203121431" id="data-p2-script"></script>
+  <script src="data_p1.js?v=20261203123501" id="data-p1-script"></script>
+  <script src="data_p2.js?v=20261203123501" id="data-p2-script"></script>
   <script>
     if (!window.RAW_DATASET) {
-      console.error("No se pudo cargar data_p1.js?v=20261203121431: verifica que este junto a index.html");
+      console.error("No se pudo cargar data_p1.js?v=20261203123501: verifica que este junto a index.html");
       window.RAW_DATASET = [];
     }
     if (!window.RAW_DATASET_P2) window.RAW_DATASET_P2 = [];
@@ -7973,7 +8157,7 @@
   <!-- CLIENT SCRIPT -->
   <script>
     // Embedded dataset of 110,586 records (Pymes #1) y 77,030 registros (Pymes #2)
-    window.LAST_DATA_UPDATE = "03/12/2026 12:14 PM";
+    window.LAST_DATA_UPDATE = "03/12/2026 12:35 PM";
     window.CUSTOM_TARGETS_CONFIG = {"P1":{"Enero":{"Doble Play":70,"One Play":45,"Triple Play":25,"Full Claro":25,"Pospago":5,"Empresas":5},"Febrero":{"Doble Play":70,"One Play":45,"Triple Play":25,"Full Claro":25,"Pospago":5,"Empresas":5},"Marzo":{"Doble Play":70,"One Play":45,"Triple Play":25,"Full Claro":25,"Pospago":5,"Empresas":5},"Abril":{"Doble Play":70,"One Play":45,"Triple Play":25,"Full Claro":25,"Pospago":5,"Empresas":5},"Mayo":{"Doble Play":70,"One Play":45,"Triple Play":25,"Full Claro":25,"Pospago":5,"Empresas":5},"Junio":{"Doble Play":70,"One Play":45,"Triple Play":25,"Full Claro":25,"Pospago":5,"Empresas":5},"Julio":{"Doble Play":70,"One Play":45,"Triple Play":25,"Full Claro":25,"Pospago":5,"Empresas":5},"Agosto":{"Doble Play":70,"One Play":45,"Triple Play":25,"Full Claro":25,"Pospago":5,"Empresas":5},"Septiembre":{"Doble Play":70,"One Play":45,"Triple Play":25,"Full Claro":25,"Pospago":5,"Empresas":5},"Octubre":{"Doble Play":70,"One Play":45,"Triple Play":25,"Full Claro":25,"Pospago":5,"Empresas":5},"Noviembre":{"Doble Play":50,"One Play":30,"Triple Play":20,"Full Claro":15,"Pospago":5,"Empresas":5},"Diciembre":{"Doble Play":70,"One Play":45,"Triple Play":25,"Full Claro":25,"Pospago":5,"Empresas":5}},"P2":{"Enero":{"Doble Play":70,"One Play":45,"Triple Play":25,"Full Claro":25,"Pospago":5,"Empresas":5},"Febrero":{"Doble Play":70,"One Play":45,"Triple Play":25,"Full Claro":25,"Pospago":5,"Empresas":5},"Marzo":{"Doble Play":70,"One Play":45,"Triple Play":25,"Full Claro":25,"Pospago":5,"Empresas":5},"Abril":{"Doble Play":70,"One Play":45,"Triple Play":25,"Full Claro":25,"Pospago":5,"Empresas":5},"Mayo":{"Doble Play":70,"One Play":45,"Triple Play":25,"Full Claro":25,"Pospago":5,"Empresas":5},"Junio":{"Doble Play":70,"One Play":45,"Triple Play":25,"Full Claro":25,"Pospago":5,"Empresas":5},"Julio":{"Doble Play":70,"One Play":45,"Triple Play":25,"Full Claro":25,"Pospago":5,"Empresas":5},"Agosto":{"Doble Play":70,"One Play":45,"Triple Play":25,"Full Claro":25,"Pospago":5,"Empresas":5},"Septiembre":{"Doble Play":70,"One Play":45,"Triple Play":25,"Full Claro":25,"Pospago":5,"Empresas":5},"Octubre":{"Doble Play":70,"One Play":45,"Triple Play":25,"Full Claro":25,"Pospago":5,"Empresas":5},"Noviembre":{"Doble Play":50,"One Play":30,"Triple Play":20,"Full Claro":15,"Pospago":5,"Empresas":5},"Diciembre":{"Doble Play":70,"One Play":45,"Triple Play":25,"Full Claro":25,"Pospago":5,"Empresas":5}},"SELLER":{"Enero":15,"Febrero":15,"Marzo":15,"Abril":15,"Mayo":15,"Junio":15,"Julio":15,"Agosto":15,"Septiembre":15,"Octubre":15,"Noviembre":15,"Diciembre":15},"updatedAt":"2026-11-05T14:45:00.000Z"};
 
     // ======================================================================
@@ -10561,6 +10745,29 @@
         const gapVal = sumCur - totalTargetNum;
         tblBottomGap.innerText = (gapVal >= 0 ? '+' : '') + gapVal.toLocaleString() + ' ventas';
         tblBottomGap.style.color = gapVal >= 0 ? '#10b981' : '#ef4444';
+      }
+      const tblBottomMix = document.getElementById('tbl-bottom-mix-strip');
+      if (tblBottomMix) {
+        const mixPalette = [
+          { bg: 'rgba(2,132,199,0.12)', fg: '#0284c7' },
+          { bg: 'rgba(16,185,129,0.12)', fg: '#10b981' },
+          { bg: 'rgba(139,92,246,0.12)', fg: '#8b5cf6' },
+          { bg: 'rgba(245,158,11,0.14)', fg: '#d97706' }
+        ];
+        const mixEntries = Object.entries(currentServices)
+          .filter(([, v]) => v > 0)
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 4);
+        if (sumCur > 0 && mixEntries.length > 0) {
+          const chips = mixEntries.map(([name, val], idx) => {
+            const pal = mixPalette[idx % mixPalette.length];
+            const share = ((val / sumCur) * 100).toFixed(1);
+            return `<span style="background:${pal.bg}; color:${pal.fg}; padding:3px 9px; border-radius:6px; font-weight:700; font-size:0.72rem;">${escapeHtml(name)} ${share}%</span>`;
+          }).join('');
+          tblBottomMix.innerHTML = `<span style="color:var(--text-muted); font-weight:600;">Participación:</span>${chips}`;
+        } else {
+          tblBottomMix.innerHTML = `<span style="color:var(--text-muted); font-weight:600;">Participación:</span><span style="color:var(--text-muted); font-size:0.72rem;">Sin ventas en el período</span>`;
+        }
       }
 
       // Opción 3: Render Executive SaaS Metric Rows or Chart.js according to selected mode
@@ -16478,6 +16685,15 @@
       const elMetaTag = document.getElementById('kpi-meta-tag-right');
       if (elMetaTag) elMetaTag.innerText = supFilter !== 'all' ? `Equipo: ${supFilter.split(' ').slice(0, 2).join(' ')}` : (curProj === 'ALL' ? 'Consolidado (#1 + #2)' : (curProj === 'P2' ? 'Pymes #2' : 'Pymes #1'));
 
+      const syncPbiEq = (eqId, activeBars, colorClass) => {
+        const eq = document.getElementById(eqId);
+        if (!eq) return;
+        const bars = eq.querySelectorAll('.eq-bar');
+        bars.forEach((b, idx) => {
+          b.className = 'eq-bar' + (idx < activeBars && colorClass ? (' ' + colorClass) : '');
+        });
+      };
+
       // KPI 2: Cump. De meta (1 decimal exacto alineado con tarjetas ejecutivas)
       const cumpPctVal = metaQuota > 0 ? ((curVentas / metaQuota) * 100) : 0;
       const cumpStr = cumpPctVal.toFixed(1);
@@ -16493,6 +16709,17 @@
       }
       const elCumpRatio = document.getElementById('kpi-cump-ratio');
       if (elCumpRatio) elCumpRatio.innerText = `${curVentas.toLocaleString()} / ${metaQuota.toLocaleString()}`;
+      const cumpBars = Math.min(10, Math.max(0, Math.round(cumpPctVal / 10)));
+      const cumpTone = cumpPctVal >= 90 ? 'active-emerald' : (cumpPctVal >= 60 ? 'active-amber' : 'active-rose');
+      syncPbiEq('kpi-cump-equalizer', cumpBars, cumpTone);
+      const elCumpPill = document.getElementById('kpi-cump-pill');
+      const elCumpStatus = document.getElementById('kpi-cump-status');
+      if (elCumpPill && elCumpStatus) {
+        if (cumpPctVal >= 100) { elCumpPill.className = 'hud-pill-var positive'; elCumpStatus.innerText = 'Meta Superada'; }
+        else if (cumpPctVal >= 80) { elCumpPill.className = 'hud-pill-var positive'; elCumpStatus.innerText = 'En Meta'; }
+        else if (cumpPctVal >= 50) { elCumpPill.className = 'hud-pill-var neutral'; elCumpStatus.innerText = 'En Progreso'; }
+        else { elCumpPill.className = 'hud-pill-var negative'; elCumpStatus.innerText = 'Alerta Baja'; }
+      }
 
       // KPI 3, 4 y 5: Proyección canónica, Variación Vs año anterior y Variación Vs Mes anterior
       const isAllMonthsPbi = (mesFilter === 'all' || String(mesFilter).includes(','));
@@ -16513,12 +16740,13 @@
       const elProy = document.getElementById('kpi-proy-num');
       if (elProy) elProy.innerText = proyVal.toLocaleString();
       const elProySub = document.getElementById('kpi-proy-subtext');
+      const proyPctVal = metaQuota > 0 ? ((proyVal / metaQuota) * 100) : 0;
       if (elProySub && metaQuota > 0) {
-        const proyPct = ((proyVal / metaQuota) * 100).toFixed(1);
-        const pNum = parseFloat(proyPct);
-        const pCol = pNum >= 60 ? '#10b981' : (pNum >= 40 ? '#d97706' : '#e11d48');
-        elProySub.innerHTML = `<span style="color:${pCol}; font-weight:700;">${pNum >= 60 ? '▲' : '●'} ${proyPct}% de meta</span>`;
+        const proyPct = proyPctVal.toFixed(1);
+        const pCol = proyPctVal >= 60 ? '#10b981' : (proyPctVal >= 40 ? '#d97706' : '#e11d48');
+        elProySub.innerHTML = `<span style="color:${pCol}; font-weight:700;">${proyPctVal >= 60 ? '▲' : '●'} ${proyPct}% de meta</span>`;
       }
+      syncPbiEq('kpi-proy-equalizer', Math.min(10, Math.max(0, Math.round(proyPctVal / 10))), proyPctVal >= 90 ? 'active-emerald' : (proyPctVal >= 60 ? 'active-amber' : 'active-rose'));
       const elProyPill = document.getElementById('kpi-proy-pill-text');
       if (elProyPill) elProyPill.innerText = projPbi.pillLabel;
       const elProyRate = document.getElementById('kpi-proy-rate');
@@ -16565,6 +16793,7 @@
           elYoySub.innerText = `${yDiffStr}% ${yArrow}`;
           elYoySub.style.color = yColor;
         }
+        syncPbiEq('kpi-yoy-equalizer', yIsPos ? 7 : 3, yIsPos ? 'active-emerald' : 'active-rose');
       } else {
         if (elYoyBadge) elYoyBadge.className = 'hud-pill-var neutral';
         if (elYoyPct) elYoyPct.innerText = 'N/A';
@@ -16572,6 +16801,7 @@
           elYoySub.innerText = 'Sin año ant.';
           elYoySub.style.color = '';
         }
+        syncPbiEq('kpi-yoy-equalizer', 0, '');
       }
 
       // KPI 5: Variación Vs Mes anterior (Solo cuando hay un mes puntual seleccionado)
@@ -16600,6 +16830,7 @@
           elMomSub.innerText = 'Vista anual';
           elMomSub.style.color = '';
         }
+        syncPbiEq('kpi-mom-equalizer', 0, '');
       } else {
         if (elMomPeriod) elMomPeriod.innerText = `${primaryMonth.slice(0, 3)} (${curVentas}) vs ${prevM.slice(0, 3)} (${momCount})`;
         if (elMomVal) elMomVal.innerText = momCount.toLocaleString();
@@ -16615,6 +16846,7 @@
             elMomSub.innerText = `${mDiffStr}% ${mArrow}`;
             elMomSub.style.color = mColor;
           }
+          syncPbiEq('kpi-mom-equalizer', mIsPos ? 7 : 4, mIsPos ? 'active-emerald' : 'active-rose');
         } else {
           if (elMomBadge) elMomBadge.className = 'hud-pill-var neutral';
           if (elMomPct) elMomPct.innerText = 'N/A';
@@ -16622,6 +16854,7 @@
             elMomSub.innerText = 'Sin mes ant.';
             elMomSub.style.color = '';
           }
+          syncPbiEq('kpi-mom-equalizer', 0, '');
         }
       }
 
@@ -17058,19 +17291,27 @@
       const elProyServ = document.getElementById('pbi-proyectos-servicios-body');
       const elServAct  = document.getElementById('pbi-servicios-activos-body');
       if (elProyServ) {
-        const psTree = { 'Pymes # 1': { ANULADA: 0, INSTALADA: 0, PENDIENTE: 0, tot: 0 },
-                         'Pymes # 2': { ANULADA: 0, INSTALADA: 0, PENDIENTE: 0, tot: 0 } };
+        const psTree = {
+          'Pymes # 1': { ANULADA: 0, INSTALADA: 0, PENDIENTE: 0, tot: 0, cats: {} },
+          'Pymes # 2': { ANULADA: 0, INSTALADA: 0, PENDIENTE: 0, tot: 0, cats: {} }
+        };
         validStatePool.forEach(r => {
           const g = getProjLabel(r);
+          const srvCat = (r[9] === 'Pospago' || r[9] === 'Empresas') ? r[9] : 'Gpon';
           psTree[g][r[7]]++;
           psTree[g].tot++;
+          if (!psTree[g].cats[srvCat]) psTree[g].cats[srvCat] = { ANULADA: 0, INSTALADA: 0, PENDIENTE: 0, tot: 0 };
+          psTree[g].cats[srvCat][r[7]]++;
+          psTree[g].cats[srvCat].tot++;
         });
         let psRows = '';
         ['Pymes # 1', 'Pymes # 2'].forEach(g => {
           const o = psTree[g];
           if (o.tot === 0) return;
           psRows += `<tr class="pbi-group-row"><td>⊟ ${g}</td><td class="num pbi-gold-cell">${o.ANULADA || ''}</td><td class="num pbi-gold-cell">${o.INSTALADA || ''}</td><td class="num pbi-gold-cell">${o.PENDIENTE || ''}</td><td class="num pbi-gold-cell">${o.tot}</td></tr>`;
-          psRows += `<tr><td style="padding-left:1.35rem;">Gpon</td><td class="num">${o.ANULADA || ''}</td><td class="num">${o.INSTALADA || ''}</td><td class="num">${o.PENDIENTE || ''}</td><td class="num pbi-gold-cell">${o.tot}</td></tr>`;
+          Object.entries(o.cats).sort((a, b) => b[1].tot - a[1].tot).forEach(([catName, cObj]) => {
+            psRows += `<tr><td style="padding-left:1.35rem;">${escapeHtml(catName)}</td><td class="num">${cObj.ANULADA || ''}</td><td class="num">${cObj.INSTALADA || ''}</td><td class="num">${cObj.PENDIENTE || ''}</td><td class="num pbi-gold-cell">${cObj.tot}</td></tr>`;
+          });
         });
         elProyServ.innerHTML = `<table class="pbi-matrix-table">
           <thead><tr><th>Grupo</th><th class="num">ANULADA</th><th class="num">INSTALADA</th><th class="num">PENDIENTE</th><th class="num">Total</th></tr></thead>
@@ -17079,9 +17320,15 @@
         </table>`;
       }
       if (elServAct) {
+        const actCats = {};
+        installedPool.forEach(r => {
+          const srvCat = (r[9] === 'Pospago' || r[9] === 'Empresas') ? r[9] : 'Gpon';
+          actCats[srvCat] = (actCats[srvCat] || 0) + 1;
+        });
+        const actEntries = Object.entries(actCats).sort((a, b) => b[1] - a[1]);
         elServAct.innerHTML = `<table class="pbi-matrix-table">
           <thead><tr><th>Servicios</th><th class="num">Activaciones</th></tr></thead>
-          <tbody><tr><td>Gpon</td><td class="num"><strong>${installedPool.length}</strong></td></tr></tbody>
+          <tbody>${actEntries.length ? actEntries.map(([c, v]) => `<tr><td>${escapeHtml(c)}</td><td class="num"><strong>${v}</strong></td></tr>`).join('') : '<tr><td colspan="2" style="text-align:center; color:var(--text-muted);">Sin activaciones</td></tr>'}</tbody>
           <tfoot><tr><td>Total</td><td class="num">${installedPool.length}</td></tr></tfoot>
         </table>`;
       }
@@ -17318,7 +17565,8 @@
   // Sincronización unificada de Tema Claro / Oscuro entre el Dashboard y el Portal Administrativo
   window.applyExecutiveThemeSync = function(targetTheme, skipParentBroadcast) {
     const t = (targetTheme === 'light') ? 'light' : 'dark';
-    const opt = (t === 'light') ? '1' : '2';
+    const savedOpt = localStorage.getItem('salesland_pymes_visual_option') || document.documentElement.getAttribute('data-visual-option') || '2';
+    const opt = (t === 'dark') ? '2' : (['1', '3', '4'].includes(savedOpt) ? savedOpt : '1');
 
     document.documentElement.setAttribute('data-theme', t);
     document.documentElement.setAttribute('data-visual-option', opt);
@@ -17338,9 +17586,16 @@
       btnInline.innerHTML = (t === 'dark') ? '☀️ Cambiar a Modo Claro' : '🌙 Cambiar a Modo Oscuro';
     }
 
-    if (typeof window.setVisualOption === 'function') {
-      try { window.setVisualOption(opt, true); } catch (e) {}
-    }
+    document.querySelectorAll('.visual-opt-card').forEach(card => {
+      const cOpt = card.getAttribute('data-opt');
+      const isMatch = cOpt === opt;
+      card.classList.toggle('active', isMatch);
+      const tag = card.querySelector('.visual-opt-tag');
+      if (tag) tag.innerHTML = isMatch ? '✅ VISTA ACTIVA' : ('👉 Probar Opción ' + cOpt);
+    });
+    const lblBtn = document.getElementById('btn-visual-options-label');
+    if (lblBtn) lblBtn.textContent = '🎨 4 Vistas (Opción ' + opt + ')';
+
     if (typeof window.updateChartThemes === 'function') {
       try { window.updateChartThemes(); } catch (e) {}
     }
